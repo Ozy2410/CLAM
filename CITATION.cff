@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software or reproducible workflow, please cite both this repository and the original CLAM paper."
+title: "CLAM (Reproducible Research Workflow)"
+type: software
+authors:
+  - family-names: "Lu"
+    given-names: "Ming Y."
+    affiliation: "Brigham and Women's Hospital, Harvard Medical School"
+  - family-names: "Williamson"
+    given-names: "Drew F. K."
+    affiliation: "Brigham and Women's Hospital, Harvard Medical School"
+  - family-names: "Chen"
+    given-names: "Tiffany Y."
+    affiliation: "Brigham and Women's Hospital, Harvard Medical School"
+  - family-names: "Chen"
+    given-names: "Richard J."
+    affiliation: "Brigham and Women's Hospital, Harvard Medical School"
+  - family-names: "Barbieri"
+    given-names: "Matteo"
+    affiliation: "Brigham and Women's Hospital, Harvard Medical School"
+  - family-names: "Mahmood"
+    given-names: "Faisal"
+    affiliation: "Brigham and Women's Hospital, Harvard Medical School"
+repository-code: "https://github.com/mahmoodlab/CLAM"
+license: GPL-3.0
+version: "1.0.0"
+date-released: "2026-12-29"
+preferred-citation:
+  type: article
+  title: "Data-efficient and weakly supervised computational pathology on whole-slide images"
+  authors:
+    - family-names: "Lu"
+      given-names: "Ming Y."
+    - family-names: "Williamson"
+      given-names: "Drew F. K."
+    - family-names: "Chen"
+      given-names: "Tiffany Y."
+    - family-names: "Chen"
+      given-names: "Richard J."
+    - family-names: "Barbieri"
+      given-names: "Matteo"
+    - family-names: "Mahmood"
+      given-names: "Faisal"
+  journal: "Nature Biomedical Engineering"
+  volume: 5
+  issue: 6
+  start: 555
+  end: 570
+  year: 2021
+  doi: "10.1038/s41551-020-00682-w"
