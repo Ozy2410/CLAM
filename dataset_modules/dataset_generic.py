@@ -100,7 +100,7 @@ class Generic_WSI_Classification_Dataset(Dataset):
 			if patient_voting == 'max':
 				label = label.max() # get patient label (MIL convention)
 			elif patient_voting == 'maj':
-				label = stats.mode(label)[0]
+				label = int(np.asarray(stats.mode(label, keepdims=False)[0]).item())
 			else:
 				raise NotImplementedError
 			patient_labels.append(label)
@@ -115,9 +115,7 @@ class Generic_WSI_Classification_Dataset(Dataset):
 		mask = data['label'].isin(ignore)
 		data = data[~mask]
 		data.reset_index(drop=True, inplace=True)
-		for i in data.index:
-			key = data.loc[i, 'label']
-			data.at[i, 'label'] = label_dict[key]
+		data['label'] = data['label'].map(lambda key: label_dict[key]).astype(int)
 
 		return data
 
@@ -336,7 +334,7 @@ class Generic_MIL_Dataset(Generic_WSI_Classification_Dataset):
 		if not self.use_h5:
 			if self.data_dir:
 				full_path = os.path.join(data_dir, 'pt_files', '{}.pt'.format(slide_id))
-				features = torch.load(full_path)
+				features = torch.load(full_path, map_location='cpu', weights_only=True)
 				return features, label
 			
 			else:
