@@ -1,0 +1,4 @@
+dataset_id	path	access	license	description	provenance
+synthetic_demo	data/raw/synthetic/	generated-on-demand (CI-verified via metadata/checksums.sha256)	CC0-1.0	Deterministic synthetic MIL feature bags (30 patients, 1024-dim patch embeddings, binary tumor vs normal labels) matching CLAM schema	Generated locally by scripts/generate_synthetic.py from config.toml seed=42; zero real patient data
+private_real_cohort	data/raw/real/	restricted-local-only (gitignored; verified via metadata/checksums-real.sha256)	Excluded (institutional DUA / ethics approval required)	Private whole-slide feature bags (labels.csv + pt_files/*.pt)	Provided locally by investigator; never committed to Git or uploaded to CI
+upstream_dummy_csvs	dataset_csv/	public-in-repo	GPL-3.0	Upstream CLAM example slide label CSV templates (tumor_vs_normal_dummy_clean.csv, tumor_subtyping_dummy_clean.csv)	Upstream mahmoodlab/CLAM repository
