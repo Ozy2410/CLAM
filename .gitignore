@@ -1,3 +1,46 @@
-**/.DS_Store
+# Environments and caches
+.pixi/
+.venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.snakemake/
+.nextflow/
+.nextflow.log*
+work/
+**/.DS_Store
 notebooks
+
+# Raw and private data (keep data/raw/README.md tracked)
+data/raw/**
+!data/raw/README.md
+data/processed/**
+!data/processed/README.md
+
+# Whole-slide image binaries and private tabular records
+*.svs
+*.ndpi
+*.mrxs
+*.scn
+*.bif
+*.vms
+*.vmu
+*.sav
+*.xlsx
+*.xls
+
+# Generated reproduction and experiment outputs
+results/**
+!results/README.md
+eval_results/
+outputs/reproduce_demo/
+outputs/reproduce_real/
+heatmaps/heatmap_raw_results/
+heatmaps/heatmap_production_results/
+
+# Quarto build artifacts
+/.quarto/
+reports/*.html
+reports/*_files/
+**/*.quarto_ipynb
