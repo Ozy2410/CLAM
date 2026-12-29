@@ -1,0 +1,71 @@
+[project]
+name = "clam-reproducible"
+seed = 42
+task = "task_1_tumor_vs_normal"
+default_dataset = "synthetic"
+
+[schema]
+case_id_col = "case_id"
+slide_id_col = "slide_id"
+label_col = "label"
+embed_dim = 1024
+
+[schema.label_dict]
+normal_tissue = 0
+tumor_tissue = 1
+
+[datasets.synthetic]
+description = "Deterministic synthetic MIL feature bags mirroring CLAM binary slide classification schema"
+data_dir = "data/raw/synthetic"
+csv_path = "data/raw/synthetic/labels.csv"
+checksum_file = "metadata/checksums.sha256"
+output_dir = "outputs/reproduce_demo"
+n_patients_per_class = 15
+min_slides_per_patient = 1
+max_slides_per_patient = 2
+min_patches_per_slide = 24
+max_patches_per_slide = 48
+tumor_patch_fraction = 0.30
+signal_strength = 2.5
+background_noise_std = 1.0
+patient_effect_std = 0.15
+
+[datasets.real]
+description = "Private local WSI feature bags (never committed to Git)"
+data_dir = "data/raw/real"
+csv_path = "data/raw/real/labels.csv"
+checksum_file = "metadata/checksums-real.sha256"
+output_dir = "outputs/reproduce_real"
+
+[splits]
+k = 3
+val_frac = 0.20
+test_frac = 0.20
+label_frac = 1.0
+patient_strat = true
+patient_voting = "max"
+
+[model]
+model_type = "clam_sb"
+model_size = "small"
+drop_out = 0.25
+bag_loss = "ce"
+inst_loss = "ce"
+bag_weight = 0.7
+B = 8
+no_inst_cluster = false
+subtyping = false
+
+[training]
+max_epochs = 20
+lr = 2e-4
+reg = 1e-5
+opt = "adam"
+weighted_sample = true
+early_stopping = false
+log_data = false
+testing = false
+
+[report]
+source = "reports/report.qmd"
+output_filename = "report.html"
