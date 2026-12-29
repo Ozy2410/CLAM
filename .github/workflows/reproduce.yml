@@ -1,0 +1,43 @@
+name: Reproduce
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Pixi (locked)
+        uses: prefix-dev/setup-pixi@v0.11.2
+        with:
+          pixi-version: v0.87.0
+          locked: true
+
+      - name: Validate CITATION.cff
+        run: pixi exec cffconvert --validate -i CITATION.cff
+
+      - name: Reproduce synthetic demo pipeline and Quarto report
+        run: pixi run reproduce
+
+      - name: Ensure tracked files are unchanged
+        run: test -z "$(git status --porcelain)" && git diff --exit-code
+
+      - name: Upload reproduced report and metrics
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clam-reproduce-demo
+          path: |
+            outputs/reproduce_demo/report.html
+            outputs/reproduce_demo/train_summary.csv
+            outputs/reproduce_demo/eval_summary.csv
+            outputs/reproduce_demo/attention_summary.csv
+            outputs/reproduce_demo/run_metadata.json
+          if-no-files-found: ignore
+          retention-days: 7
